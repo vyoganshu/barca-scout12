@@ -1,44 +1,434 @@
-.navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  height: 70px;
+/* =========================================
+   BARÇA SCOUT — FLOATING SIDEBAR
+========================================= */
+
+.scout-sidebar {
+  position: sticky;
+  top: 20px;
+  z-index: 20;
+
+  box-sizing: border-box;
+  height: calc(100dvh - 40px);
+  min-width: 0;
+
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+
+  padding: 14px;
+  border-radius: 22px;
+
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.13),
+    rgba(255, 255, 255, 0.035)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(32px);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 16px 48px rgba(0, 0, 0, 0.14);
+
+  /* Allow tooltips to extend outside the rail */
+  overflow: visible;
+}
+
+
+/* =========================================
+   BRAND
+========================================= */
+
+.scout-brand {
+  display: flex;
   align-items: center;
-  padding: 0 2rem;
-  background-color: rgba(0, 0, 50, 0.8); /* translucent dark blue */
-  color: white;
-  z-index: 1000;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(10px);
-  font-family: 'Poppins', sans-serif;
-}
+  gap: 12px;
 
-.navbar .logo {
-  height: 70px;
-  position: absolute;
-  left: 10px;
-  margin-left: 10px;
-}
+  min-height: 58px;
+  padding: 4px;
 
-.navbar .links {
-  display: flex;
-  gap: 10rem;
-  padding: 1rem 4rem;
-}
-
-.navbar .links a {
-  color: #fff;
   text-decoration: none;
-  font-weight: 600;
-  font-size: 1.2rem;
-  transition: color 0.3s ease;
+  color: white;
 }
 
-.navbar .links a:hover {
-  color: #ffcc00; /* Barça gold */
-  text-shadow: 0 0 6px #ffcc00;
+.scout-brand-mark {
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+}
+
+.scout-brand-mark img {
+  width: 36px;
+  height: 40px;
+  object-fit: contain;
+
+  transition: transform 300ms var(--ease);
+}
+
+.scout-brand:hover img {
+  transform: scale(1.07);
+}
+
+.scout-brand-copy {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.scout-brand-copy strong {
+  display: block;
+
+  font: 800 25px/1 var(--display);
+  letter-spacing: -0.3px;
+}
+
+.scout-brand-copy small {
+  display: block;
+
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.scout-nav-divider {
+  height: 1px;
+  flex-shrink: 0;
+
+  margin: 16px 3px;
+
+  background: rgba(255, 255, 255, 0.10);
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.scout-nav-heading {
+  padding: 4px 12px 14px;
+
+  color: rgba(255, 255, 255, 0.42);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.scout-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.scout-sidebar .scout-nav-link {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 13px;
+
+  min-height: 48px;
+  width: 100%;
+  padding: 0 13px;
+  box-sizing: border-box;
+
+  color: rgba(255, 255, 255, 0.68);
+  background: transparent;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+
+  transition:
+    color 220ms ease,
+    background 220ms ease,
+    border-color 220ms ease,
+    transform 220ms var(--ease);
+}
+
+.scout-nav-link svg {
+  flex-shrink: 0;
+}
+
+.scout-nav-label {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.scout-sidebar .scout-nav-link:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: white;
+}
+
+.scout-sidebar .scout-nav-link.active {
+  color: var(--gold);
+
+  background: linear-gradient(
+    135deg,
+    rgba(237, 187, 0, 0.14),
+    rgba(237, 187, 0, 0.035)
+  );
+
+  border-color: rgba(237, 187, 0, 0.22);
+}
+
+.scout-nav-link::before {
+  content: '';
+
+  position: absolute;
+  left: -15px;
+  top: 50%;
+
+  width: 3px;
+  height: 0;
+
+  border-radius: 0 4px 4px 0;
+  background: var(--gold);
+
+  transform: translateY(-50%);
+  opacity: 0;
+
+  transition:
+    height 280ms var(--ease),
+    opacity 220ms ease;
+}
+
+.scout-nav-link.active::before {
+  height: 25px;
+  opacity: 1;
+}
+
+.scout-nav-link:active {
+  transform: scale(0.96);
+}
+
+
+/* =========================================
+   BOTTOM AREA
+========================================= */
+
+.scout-sidebar-bottom {
+  margin-top: auto;
+}
+
+.scout-club-signature {
+  padding: 10px 5px 0;
+}
+
+.scout-club-signature span {
+  display: block;
+
+  font: 700 24px/1 var(--display);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.scout-club-signature small {
+  display: block;
+
+  font-size: 10px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.scout-sidebar .scout-collapse {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+
+  border-radius: 12px;
+  border: 1px solid transparent;
+
+  color: rgba(255, 255, 255, 0.6);
+  background: transparent;
+
+  font-size: 12px;
+  cursor: pointer;
+
+  transition:
+    background 220ms ease,
+    color 220ms ease,
+    transform 220ms var(--ease);
+}
+
+.scout-collapse svg {
+  flex-shrink: 0;
+}
+
+.scout-sidebar .scout-collapse:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: white;
+}
+
+.scout-collapse:active {
+  transform: scale(0.96);
+}
+
+
+/* =========================================
+   FLOATING TOOLTIPS
+========================================= */
+
+.scout-nav-tooltip {
+  display: none;
+
+  position: absolute;
+  left: calc(100% + 20px);
+  top: 50%;
+
+  z-index: 100;
+
+  transform: translate(5px, -50%);
+  opacity: 0;
+  visibility: hidden;
+
+  padding: 10px 14px;
+
+  background: rgba(15, 20, 32, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+
+  border-radius: 10px;
+
+  color: white;
+  font: 500 12px/1.3 var(--body);
+  white-space: nowrap;
+
+  box-shadow: 0 8px 24px #0004;
+
+  pointer-events: none;
+
+  transition:
+    opacity 180ms ease,
+    transform 180ms var(--ease),
+    visibility 180ms;
+}
+
+
+/* =========================================
+   COLLAPSED ICON RAIL
+========================================= */
+
+.is-collapsed .scout-sidebar {
+  padding: 12px 10px;
+}
+
+.is-collapsed .scout-brand {
+  justify-content: center;
+  padding: 0;
+}
+
+.is-collapsed .scout-brand-copy,
+.is-collapsed .scout-nav-heading,
+.is-collapsed .scout-nav-label,
+.is-collapsed .scout-club-signature {
+  display: none;
+}
+
+.is-collapsed .scout-sidebar .scout-nav-link,
+.is-collapsed .scout-sidebar .scout-collapse {
+  justify-content: center;
+  padding: 0;
+  height: 48px;
+}
+
+.is-collapsed .scout-nav-link::before {
+  left: -11px;
+}
+
+.is-collapsed .scout-nav-tooltip {
+  display: block;
+}
+
+.is-collapsed .scout-nav-link:hover .scout-nav-tooltip,
+.is-collapsed .scout-nav-link:focus-visible .scout-nav-tooltip,
+.is-collapsed .scout-collapse:hover .scout-nav-tooltip,
+.is-collapsed .scout-collapse:focus-visible .scout-nav-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 760px) {
+  .scout-sidebar,
+  .is-collapsed .scout-sidebar {
+    position: sticky;
+    top: 8px;
+
+    height: auto;
+    width: 100%;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+
+    padding: 8px;
+    border-radius: 16px;
+  }
+
+  .scout-brand {
+    min-height: 44px;
+    padding: 0 !important;
+  }
+
+  .scout-brand-mark {
+    width: 36px;
+    height: 40px;
+  }
+
+  .scout-brand-mark img {
+    width: 29px;
+    height: 34px;
+  }
+
+  .scout-brand-copy,
+  .scout-nav-divider,
+  .scout-nav-heading,
+  .scout-nav-label,
+  .scout-sidebar-bottom,
+  .scout-nav-tooltip {
+    display: none !important;
+  }
+
+  .scout-nav {
+    flex: 1;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .scout-sidebar .scout-nav-link {
+    justify-content: center;
+    padding: 0;
+    min-height: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+
+  .scout-nav-link::before {
+    display: none;
+  }
 }
